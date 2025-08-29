@@ -1,0 +1,11 @@
+item_id,type,color,warmth,formality,likes,image,style_tags
+001,jacket,black,high,casual,12,001.jpg,classic
+002,shirt,white,low,formal,20,002.jpg,sporty
+003,jeans,blue,medium,casual,15,003.jpg,classic
+004,dress_shoes,brown,low,formal,10,004.jpg, vintage
+005,sneakers,white,low,casual,25,005.jpg, sporty
+006,umbrella,black,none,any,8,006.jpg,classic
+007,pants,navy,medium,formal,17,007.jpg,vintage
+008,jeans,black,medium,casual,14,008.jpg, casual
+009,sweater,green,medium,casual,22,009.jpg, neutral
+010,scarf,red,low,casual,5,010.jpg, vintage
