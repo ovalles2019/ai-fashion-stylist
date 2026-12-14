@@ -1,3 +1,4 @@
+import os
 import requests
 import time
 import logging
@@ -8,7 +9,7 @@ from datetime import datetime, timedelta
 logger = logging.getLogger(__name__)
 
 # API Configuration
-API_KEY = "447f7a65140471f0d3ed3443fdbd8729"  # Replace with your OpenWeatherMap API key
+API_KEY = os.getenv("OPENWEATHER_API_KEY", "").strip()
 BASE_URL = "https://api.openweathermap.org/data/2.5/weather"
 CACHE_DURATION = 300  # 5 minutes cache
 
@@ -90,6 +91,9 @@ class WeatherService:
         if not city:
             raise ValueError("City name cannot be empty")
         
+        if not self.api_key:
+            raise RuntimeError("OPENWEATHER_API_KEY is not configured")
+
         # Check cache first
         cached_data = self._get_cached_weather(city)
         if cached_data:
@@ -148,7 +152,7 @@ class WeatherService:
             elif response.status_code == 429:
                 raise Exception("API rate limit exceeded. Please try again later.")
             else:
-                raise Exception(f"Weather API error: {response.status_code} - {response.text}")
+                raise Exception(f"Weather API error: {response.status_code}")
                 
         except requests.exceptions.Timeout:
             logger.error(f"Timeout while fetching weather for {city}")
@@ -156,9 +160,9 @@ class WeatherService:
         except requests.exceptions.ConnectionError:
             logger.error(f"Connection error while fetching weather for {city}")
             raise Exception("Unable to connect to weather service. Please check your internet connection.")
-        except requests.exceptions.RequestException as e:
-            logger.error(f"Request error while fetching weather for {city}: {e}")
-            raise Exception(f"Error fetching weather data: {str(e)}")
+        except requests.exceptions.RequestException:
+            logger.error(f"Request error while fetching weather for {city}")
+            raise RuntimeError("Error fetching weather data") from None
         except KeyError as e:
             logger.error(f"Unexpected API response format for {city}: {e}")
             raise Exception("Unexpected weather data format received.")

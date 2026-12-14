@@ -98,11 +98,8 @@ install_dependencies() {
 check_api_key() {
     print_status "Checking OpenWeatherMap API key..."
     
-    if grep -q "API_KEY = \"447f7a65140471f0d3ed3443fdbd8729\"" weather.py; then
-        print_warning "Default API key detected in weather.py"
-        print_warning "For production use, please get your own API key from:"
-        print_warning "https://openweathermap.org/api"
-        print_warning "Then update the API_KEY variable in weather.py"
+    if [ -z "${OPENWEATHER_API_KEY:-}" ]; then
+        print_warning "Set OPENWEATHER_API_KEY in the server environment before starting the app."
     else
         print_status "Custom API key detected"
     fi

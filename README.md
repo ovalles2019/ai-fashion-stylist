@@ -50,9 +50,10 @@ A sophisticated AI-powered fashion recommendation system that combines real-time
 
 3. **Configure API Key**
    ```bash
-   # Edit weather.py and replace the API_KEY with your OpenWeatherMap API key
-   API_KEY = "your_openweathermap_api_key_here"
+   read -rs -p "OpenWeather API key: " OPENWEATHER_API_KEY
+   export OPENWEATHER_API_KEY
    ```
+   For deployments, set `OPENWEATHER_API_KEY` in the hosting provider’s secret settings. Never commit the key.
 
 4. **Run the application**
    ```bash
